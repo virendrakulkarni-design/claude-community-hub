@@ -53,6 +53,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   initBottomCards();
   initKeyboardNav();
   initSidebarSearch();
+  initAddArticleModal();
 
   // 6. Display active post
   showPost(currentIndex, false);
@@ -64,19 +65,36 @@ document.addEventListener('DOMContentLoaded', async () => {
 /**
  * Load Posts from window.POSTS_DATA or fetch('data/posts.json')
  */
+const CUSTOM_POSTS_STORAGE_KEY = 'claude-hub-custom-posts';
+const GH_WORKFLOW_URL = 'https://github.com/virendrakulkarni-design/claude-community-hub/actions/workflows/schedule_post.yml';
+
+function getStoredCustomPosts() {
+  try {
+    const raw = localStorage.getItem(CUSTOM_POSTS_STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
 async function loadPosts() {
   if (window.POSTS_DATA && Array.isArray(window.POSTS_DATA)) {
-    allPosts = window.POSTS_DATA;
-    return;
+    allPosts = [...window.POSTS_DATA];
+  } else {
+    try {
+      const res = await fetch('data/posts.json');
+      if (res.ok) {
+        allPosts = await res.json();
+      }
+    } catch (err) {
+      console.warn("Could not fetch data/posts.json, relying on inline data if available", err);
+    }
   }
 
-  try {
-    const res = await fetch('data/posts.json');
-    if (res.ok) {
-      allPosts = await res.json();
-    }
-  } catch (err) {
-    console.warn("Could not fetch data/posts.json, relying on inline data if available", err);
+  const customPosts = getStoredCustomPosts();
+  if (customPosts.length > 0) {
+    allPosts = allPosts.concat(customPosts);
   }
 }
 
@@ -645,4 +663,115 @@ function onDwellThresholdReached(postId) {
     let total = parseInt(localStorage.getItem(totalKey) || '0', 10) + 1;
     localStorage.setItem(totalKey, total.toString());
   } catch (e) {}
+}
+
+/**
+ * Manual Add Article Modal
+ * Lets users add a local article immediately (persisted in localStorage)
+ * or open the GitHub Actions workflow_dispatch runner with the topic copied.
+ */
+function initAddArticleModal() {
+  const openBtn = document.getElementById('addArticleBtn');
+  const modal = document.getElementById('addArticleModal');
+  const closeBtn = document.getElementById('closeAddModal');
+  const form = document.getElementById('addArticleForm');
+  const ghBtn = document.getElementById('publishViaGhBtn');
+
+  if (!openBtn || !modal || !form) return;
+
+  const openModal = () => {
+    modal.hidden = false;
+    const titleInput = document.getElementById('articleTitleInput');
+    if (titleInput) titleInput.focus();
+  };
+  const closeModal = () => {
+    modal.hidden = true;
+  };
+
+  openBtn.addEventListener('click', openModal);
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !modal.hidden) closeModal();
+  });
+
+  if (ghBtn) {
+    ghBtn.addEventListener('click', () => {
+      const topic = document.getElementById('articleTitleInput').value.trim();
+      if (topic && navigator.clipboard) {
+        navigator.clipboard.writeText(topic).catch(() => {});
+        showToast("Topic copied. Paste it into 'custom_topic' on GitHub Actions.");
+      } else {
+        showToast("Opening GitHub Actions manual publisher...");
+      }
+      window.open(GH_WORKFLOW_URL, '_blank', 'noopener,noreferrer');
+    });
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const title = document.getElementById('articleTitleInput').value.trim();
+    const level = document.getElementById('articleLevelInput').value || 'Medium';
+    const readTime = document.getElementById('articleReadTimeInput').value.trim() || '8 min read';
+    const audience = document.getElementById('articleAudienceInput').value.trim() || 'Senior Engineers & Architects';
+    const lead = document.getElementById('articleLeadInput').value.trim();
+    const rawTakeaways = document.getElementById('articleTakeawaysInput').value.trim();
+    const codeContent = document.getElementById('articleCodeInput').value.trim();
+
+    if (!title || !lead) return;
+
+    const now = new Date();
+    const publishedAt = `${now.toISOString().slice(0, 16).replace('T', ' ')} UTC`;
+    const takeawayItems = rawTakeaways
+      ? rawTakeaways.split('\n').map(s => s.trim()).filter(Boolean)
+      : [lead];
+
+    const newPost = {
+      id: `local-${now.getTime()}`,
+      publishedAt,
+      level,
+      levelClass: `level-${level.toLowerCase()}`,
+      readTime,
+      audience,
+      title,
+      lead,
+      stats: {
+        type: 'info',
+        title: 'Local Draft Notes:',
+        items: ['Saved in your browser via localStorage. Use "Publish via GitHub Actions" to publish permanently.']
+      },
+      mentalModel: {
+        title: '1. Summary',
+        text: escapeHtml(lead)
+      },
+      diagram: `graph LR\n    A["Input"] --> B["${title.replace(/["\[\]]/g, '')}"]\n    B --> C["Output"]`,
+      diagramCaption: `Figure: Overview for ${title}`,
+      codeTitle: codeContent ? 'snippet.py' : 'notes.txt',
+      codeContent: codeContent || '# Add implementation notes here.',
+      takeaway: {
+        title: 'Key Takeaways',
+        items: takeawayItems,
+        badge: 'Locally added article preview.'
+      }
+    };
+
+    const customPosts = getStoredCustomPosts();
+    customPosts.push(newPost);
+    try {
+      localStorage.setItem(CUSTOM_POSTS_STORAGE_KEY, JSON.stringify(customPosts));
+    } catch (err) {
+      console.warn('Could not save local article:', err);
+    }
+
+    allPosts.push(newPost);
+    filterSidebar();
+    renderMobilePills();
+    initDropdown();
+    showPost(allPosts.length - 1);
+    form.reset();
+    closeModal();
+    showToast('Article added locally and opened.');
+  });
 }

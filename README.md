@@ -69,11 +69,17 @@ Or simply double-click `index.html` to open directly in any browser (supported o
 
 ```powershell
 # Preview next topic without publishing
-powershell -ExecutionPolicy Bypass -File scripts\generate_post.ps1 -DryRun
+python scripts/generate_post.py --dry-run
 
 # Publish next topic immediately
-powershell -ExecutionPolicy Bypass -File scripts\generate_post.ps1
+python scripts/generate_post.py
+
+# Publish a custom topic immediately
+python scripts/generate_post.py --custom-topic "Your Topic Name"
+
+# Queue a custom topic as next in line (PowerShell helper)
+powershell -ExecutionPolicy Bypass -File scripts\queue_topic.ps1 -Topic "Your Topic Name" -Difficulty Medium
 
 # List remaining queued topics
-powershell -ExecutionPolicy Bypass -File scripts\generate_post.ps1 -ListQueue
+python scripts/generate_post.py --list-queue
 ```

@@ -36,6 +36,7 @@
           <img class="visitor-counter-img" alt="Impressions Counter" style="display: none;" />
         </div>
         <span class="curator-tag">Automated Pipeline • 3 Dispatches Daily</span>
+        <button id="addArticleBtn" class="btn-primary-nav" type="button" title="Add a new article">+ Add Article</button>
         <button id="themeToggle" class="btn-secondary" title="Toggle Light/Dark Theme">Toggle Theme</button>
       </div>
     </div>
@@ -117,6 +118,57 @@
 
     </section>
   </main>
+
+  <!-- Add Article Modal -->
+  <div id="addArticleModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="addArticleTitle" hidden>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="addArticleTitle">Add Article</h2>
+        <button id="closeAddModal" class="modal-close-btn" type="button" aria-label="Close modal">&times;</button>
+      </div>
+      <p class="modal-hint">Preview locally right away, or trigger GitHub Actions to generate and publish it permanently for everyone.</p>
+      <form id="addArticleForm" class="modal-form">
+        <label class="form-field">
+          <span>Title / Topic *</span>
+          <input type="text" id="articleTitleInput" required placeholder="e.g. Prompt Caching Eviction Policies" />
+        </label>
+        <div class="form-row">
+          <label class="form-field">
+            <span>Difficulty</span>
+            <select id="articleLevelInput">
+              <option value="Easy">Easy</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+          </label>
+          <label class="form-field">
+            <span>Read Time</span>
+            <input type="text" id="articleReadTimeInput" value="8 min read" />
+          </label>
+        </div>
+        <label class="form-field">
+          <span>Audience</span>
+          <input type="text" id="articleAudienceInput" value="Senior Engineers &amp; Architects" />
+        </label>
+        <label class="form-field">
+          <span>Summary / Lead *</span>
+          <textarea id="articleLeadInput" rows="3" required placeholder="Brief architectural overview and why it matters."></textarea>
+        </label>
+        <label class="form-field">
+          <span>Key Takeaways (one per line)</span>
+          <textarea id="articleTakeawaysInput" rows="3" placeholder="Keep static prefixes immutable.&#10;Measure cache hit rates per endpoint."></textarea>
+        </label>
+        <label class="form-field">
+          <span>Code Snippet (optional)</span>
+          <textarea id="articleCodeInput" rows="3" class="code-textarea" placeholder="# Optional implementation example"></textarea>
+        </label>
+        <div class="modal-actions">
+          <button type="button" id="publishViaGhBtn" class="btn-secondary">Publish via GitHub Actions</button>
+          <button type="submit" class="btn-primary-nav">Add Locally</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <!-- Footer -->
   <footer class="site-footer">
