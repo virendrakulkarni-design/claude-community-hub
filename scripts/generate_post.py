@@ -412,11 +412,63 @@ PROCEDURAL_ARCHITECTURAL_CONCEPTS = [
     "Deterministic Prompt Fuzzing: Grammar-Based Generation of Adversarial Edge Cases",
     "Stateful Session Compaction: Delta-Encoding Conversation Histories across Stateless Services",
     "Zero-Data-Retention Pipelines: Cryptographic Enclaves and Private Inference for Claude",
-    "Tool Execution Sandboxing: gVisor and WebAssembly Containers for Untrusted LLM Code"
+    "Tool Execution Sandboxing: gVisor and WebAssembly Containers for Untrusted LLM Code",
+    "Prompt Regression Snapshots: Golden Dataset Diffing in Pull Request Checks",
+    "Token Budget Enforcement: Hard Caps and Graceful Truncation for Unbounded Agent Turns",
+    "Hybrid Lexical and Dense Retrieval: Tuning Reciprocal Rank Fusion for Technical Docs",
+    "Structured Output Retry Policies: Repair Loops for Malformed JSON Tool Payloads",
+    "Dead-Letter Queues for Failed Agent Jobs: Replayable Backpressure Handling",
+    "Read-Only Replica Routing: Isolating Analytical LLM Queries from Primary Databases",
+    "Webhook Deduplication and Ordering: Handling Out-of-Sequence Event Triggers in Agents",
+    "Fine-Grained API Key Rotation: Automated Secret Leasing for Multi-Environment Claude Apps",
+    "Latency SLO Alerting: Tracking Time-to-First-Token and Tail Percentiles in Production",
+    "Cross-Region Model Failover: Active-Passive Routing Across Cloud Inference Providers",
+    "Synthetic Test Fixtures: Generating Deterministic Mock Tool Responses for Offline CI",
+    "PII Redaction Gateways: Reversible Tokenization Before External Model Dispatch",
+    "Hierarchical Memory Stores: Separating Ephemeral Scratchpads from Long-Term Facts",
+    "Cost Attribution Tagging: Per-Team and Per-Feature Token Metering Dashboards",
+    "Automated Runbook Triage: Incident Summary Generation with Read-Only Log Collectors",
+    "Code Review Diff Chunking: Preserving Cross-File Context Under Window Constraints",
+    "Schema Evolution Compatibility: Versioning MCP Tool Contracts Without Breaking Clients",
+    "Approval Workflow Checkpoints: Cryptographic Sign-Off for High-Risk Agent Mutations",
+    "Query Decomposition Pipelines: Splitting Ambiguous Requests Into Parallel Sub-Tasks",
+    "Citation Freshness Auditing: Detecting Stale Grounded Sources in Knowledge Indexes"
 ]
 
+MIN_QUEUE_FLOOR = 3
+
+def brainstorm_new_topics_via_api(existing_posts, count=5):
+    """Ask Claude API for fresh unique topic titles when static pools are exhausted."""
+    api_key = os.environ.get("ANTHROPIC_API_KEY")
+    if not api_key:
+        return []
+    try:
+        import anthropic
+        client = anthropic.Anthropic(api_key=api_key)
+        recent_titles = "\n".join(f"- {p.get('title', '')}" for p in existing_posts[-30:])
+        prompt = (
+            f"List {count} brand-new, distinct enterprise software engineering topics for "
+            f"Claude/LLM production systems. Avoid overlapping with any of these existing titles:\n"
+            f"{recent_titles}\n\n"
+            f"Output strictly a JSON array of {count} short topic strings (no markdown fences, no emojis)."
+        )
+        res = client.messages.create(
+            model="claude-3-7-sonnet-20250219",
+            max_tokens=512,
+            messages=[{"role": "user", "content": prompt}]
+        )
+        raw = res.content[0].text.strip()
+        if "```" in raw:
+            raw = raw.split("```")[1].lstrip("json").strip()
+        topics = json.loads(raw)
+        return [t.strip() for t in topics if isinstance(t, str) and t.strip()]
+    except Exception as err:
+        print(f"API topic replenishment error: {err}")
+        return []
+
 def replenish_queue_if_low(upcoming, posts, target_count=5):
-    """Ensure queue never runs dry while guaranteeing 100% uniqueness against all past and queued posts."""
+    """Ensure queue stays stocked above MIN_QUEUE_FLOOR while guaranteeing uniqueness."""
+    target_count = max(target_count, MIN_QUEUE_FLOOR)
     # Step 1: Sanitize existing queue to eliminate any duplicates that might have been queued
     sanitized_upcoming = []
     for item in upcoming:
@@ -428,7 +480,7 @@ def replenish_queue_if_low(upcoming, posts, target_count=5):
     upcoming = sanitized_upcoming
 
     if len(upcoming) < target_count:
-        print(f"Upcoming queue has {len(upcoming)} topics (target: {target_count}). Replenishing to {target_count} unique topics...")
+        print(f"Upcoming queue has {len(upcoming)} topics (min: {MIN_QUEUE_FLOOR}, target: {target_count}). Replenishing...")
         
         # 1. Fill from pre-authored RESERVE_TOPICS_POOL
         for item in RESERVE_TOPICS_POOL:
@@ -470,6 +522,17 @@ def replenish_queue_if_low(upcoming, posts, target_count=5):
             if not is_dup:
                 upcoming.append(humanize_post(generated))
 
+        # 4. If static pools are exhausted and ANTHROPIC_API_KEY is available, brainstorm fresh topics
+        if len(upcoming) < target_count:
+            needed = target_count - len(upcoming)
+            for new_topic in brainstorm_new_topics_via_api(posts + upcoming, count=needed + 2):
+                if len(upcoming) >= target_count:
+                    break
+                generated = generate_custom_topic_post(new_topic)
+                is_dup, reason = is_duplicate_post(generated, posts + upcoming)
+                if not is_dup:
+                    upcoming.append(humanize_post(generated))
+
         print(f"Queue successfully replenished. Total unique available topics: {len(upcoming)}")
     return upcoming
 
@@ -506,8 +569,8 @@ def main():
         # Check and ensure queue is maintained at 5 unique topics before publishing
         upcoming = replenish_queue_if_low(upcoming, posts, target_count=5)
         if not upcoming:
-            print("No topics available.")
-            sys.exit(0)
+            print("Error: No topics available after replenishment (min floor: 3).")
+            sys.exit(1)
         post_to_publish = upcoming.pop(0)
 
         # Pre-publish deduplication gate: loop until a verified unique candidate is selected
@@ -522,7 +585,7 @@ def main():
                 upcoming = replenish_queue_if_low(upcoming, posts, target_count=5)
             if not upcoming:
                 print("Error: Could not retrieve a unique candidate.")
-                sys.exit(0)
+                sys.exit(1)
             post_to_publish = upcoming.pop(0)
 
         # Immediately replenish after popping, ensuring post_to_publish is treated as already published
