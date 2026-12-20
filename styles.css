@@ -1135,7 +1135,7 @@ body.light-theme .top-nav {
 /* Add Article Button & Modal */
 .btn-primary-nav {
   background: var(--accent-primary);
-  color: #ffffff;
+  color: #0b0f17;
   border: 1px solid var(--accent-primary);
   border-radius: var(--radius-sm);
   padding: 7px 14px;
