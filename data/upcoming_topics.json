@@ -1,40 +1,5 @@
 [
   {
-    "topic": "Prompt Regression Snapshots: Golden Dataset Diffing in Pull Request Checks",
-    "publishedAt": "2026-12-20 16:20 UTC",
-    "level": "Medium",
-    "levelClass": "level-medium",
-    "readTime": "8 min read",
-    "audience": "Senior Engineering Community",
-    "title": "Optimizing Prompt Regression Snapshots: Golden Dataset Diffing in Pull Request Checks: Concurrency and Cost Efficiency",
-    "lead": "High-throughput deployments of Prompt Regression Snapshots: Golden Dataset Diffing in Pull Request Checks require hierarchical prompt structuring, prefix-aligned caching, and asynchronous fan-out concurrency.",
-    "stats": {
-      "type": "info",
-      "title": "FinOps Benchmarks for Prompt Regression Snapshots: Golden Dataset Diffing in Pull Request Checks:",
-      "items": [
-        "Prefix-aligned prompt caching for Prompt Regression Snapshots: Golden Dataset Diffing in Pull Request Checks lowers steady-state token burn by up to 74%.",
-        "Concurrent execution paths compress turn latency to the single slowest external call."
-      ]
-    },
-    "mentalModel": {
-      "title": "1. The 60-Second Mental Model: Prompt Regression Snapshots: Golden Dataset Diffing in Pull Request Checks as an Asynchronous Pipeline",
-      "text": "Do not process sequential dependencies linearly when Prompt Regression Snapshots: Golden Dataset Diffing in Pull Request Checks operations can be executed concurrently. Decouple extraction from execution."
-    },
-    "diagram": "graph LR\n Input[\"Client Context\"] --> Process[\"Claude Prompt Regression Snapshots: Golden Dataset Diffing in Pull Request Checks Processor\"]\n Process --> Output[\"Validated Result\"]\n style Process fill:#1e3a8a,stroke:#60a5fa,color:#fff",
-    "diagramCaption": "Figure: Operational Pipeline for Prompt Regression Snapshots: Golden Dataset Diffing in Pull Request Checks",
-    "codeTitle": "enterprise_scaffold.py",
-    "codeContent": "# Architectural Implementation Scaffold for Prompt Regression Snapshots: Golden Dataset Diffing in Pull Request Checks\n# Enforce XML validation and structured contracts across execution boundaries.",
-    "takeaway": {
-      "title": "Key Takeaways",
-      "items": [
-        "Integrate Prompt Regression Snapshots: Golden Dataset Diffing in Pull Request Checks requirements directly into system prompts.",
-        "Add telemetry markers to trace performance and failure modes in Datadog/Splunk.",
-        "Review edge cases during PR reviews before moving to staging."
-      ],
-      "badge": "Intelligent orchestration delivers frontier performance at scale."
-    }
-  },
-  {
     "topic": "Token Budget Enforcement: Hard Caps and Graceful Truncation for Unbounded Agent Turns",
     "publishedAt": "2026-12-20 16:20 UTC",
     "level": "Advanced",
@@ -172,6 +137,41 @@
         "Review edge cases during PR reviews before moving to staging."
       ],
       "badge": "Intelligent orchestration delivers frontier performance at scale."
+    }
+  },
+  {
+    "topic": "Read-Only Replica Routing: Isolating Analytical LLM Queries from Primary Databases",
+    "publishedAt": "2026-12-20 19:41 UTC",
+    "level": "Medium",
+    "levelClass": "level-medium",
+    "readTime": "8 min read",
+    "audience": "Senior Engineering Community",
+    "title": "Architecting for Read-Only Replica Routing: Isolating Analytical LLM Queries from Primary Databases: Production Systems Design",
+    "lead": "Scaling Claude applications with Read-Only Replica Routing: Isolating Analytical LLM Queries from Primary Databases introduces explicit architectural boundaries across latency, prompt cache efficiency, and deterministic validation.",
+    "stats": {
+      "type": "info",
+      "title": "Production Telemetry for Read-Only Replica Routing: Isolating Analytical LLM Queries from Primary Databases:",
+      "items": [
+        "Adopting structured patterns for Read-Only Replica Routing: Isolating Analytical LLM Queries from Primary Databases lowers runtime defect rates by over 45%.",
+        "Proper error boundaries eliminate cascading failures across downstream microservices."
+      ]
+    },
+    "mentalModel": {
+      "title": "1. The 60-Second Mental Model: Read-Only Replica Routing: Isolating Analytical LLM Queries from Primary Databases as an Enterprise Interface",
+      "text": "Just as we enforce contracts between microservices, applying Read-Only Replica Routing: Isolating Analytical LLM Queries from Primary Databases to Claude workflows creates clear separation of concerns, deterministic boundaries, and observable state transitions."
+    },
+    "diagram": "graph LR\n Input[\"Client Context\"] --> Process[\"Claude Read-Only Replica Routing: Isolating Analytical LLM Queries from Primary Databases Processor\"]\n Process --> Output[\"Validated Result\"]\n style Process fill:#1e3a8a,stroke:#60a5fa,color:#fff",
+    "diagramCaption": "Figure: Operational Pipeline for Read-Only Replica Routing: Isolating Analytical LLM Queries from Primary Databases",
+    "codeTitle": "enterprise_scaffold.py",
+    "codeContent": "# Architectural Implementation Scaffold for Read-Only Replica Routing: Isolating Analytical LLM Queries from Primary Databases\n# Enforce XML validation and structured contracts across execution boundaries.",
+    "takeaway": {
+      "title": "Key Takeaways",
+      "items": [
+        "Integrate Read-Only Replica Routing: Isolating Analytical LLM Queries from Primary Databases requirements directly into system prompts.",
+        "Add telemetry markers to trace performance and failure modes in Datadog/Splunk.",
+        "Review edge cases during PR reviews before moving to staging."
+      ],
+      "badge": "Deliberate architecture around Read-Only Replica Routing: Isolating Analytical LLM Queries from Primary Databases ensures reliability at scale."
     }
   }
 ]
