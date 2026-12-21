@@ -1,40 +1,5 @@
 [
   {
-    "topic": "Hybrid Lexical and Dense Retrieval: Tuning Reciprocal Rank Fusion for Technical Docs",
-    "publishedAt": "2026-12-20 16:20 UTC",
-    "level": "Advanced",
-    "levelClass": "level-advanced",
-    "readTime": "8 min read",
-    "audience": "Senior Engineering Community",
-    "title": "Enterprise Hybrid Lexical and Dense Retrieval: Tuning Reciprocal Rank Fusion for Technical Docs: Failure Domains and Telemetry Guardrails",
-    "lead": "Deploying Hybrid Lexical and Dense Retrieval: Tuning Reciprocal Rank Fusion for Technical Docs in mission-critical agentic systems requires telemetry-backed guardrails, structured reflection, and strict execution timeouts.",
-    "stats": {
-      "type": "info",
-      "title": "Reliability Benchmarks for Hybrid Lexical and Dense Retrieval: Tuning Reciprocal Rank Fusion for Technical Docs:",
-      "items": [
-        "Automated state checks around Hybrid Lexical and Dense Retrieval: Tuning Reciprocal Rank Fusion for Technical Docs intercept 99.2% of malformed payloads before database mutations.",
-        "End-to-end tracing pinpoints latency bottlenecks and eliminates redundant reasoning loops."
-      ]
-    },
-    "mentalModel": {
-      "title": "1. The 60-Second Mental Model: Hybrid Lexical and Dense Retrieval: Tuning Reciprocal Rank Fusion for Technical Docs as an Observability Gate",
-      "text": "Treat Hybrid Lexical and Dense Retrieval: Tuning Reciprocal Rank Fusion for Technical Docs as an instrumented gateway: validate all inputs at the boundary, enforce strict execution timeouts, and isolate fault domains."
-    },
-    "diagram": "graph LR\n Input[\"Client Context\"] --> Process[\"Claude Hybrid Lexical and Dense Retrieval: Tuning Reciprocal Rank Fusion for Technical Docs Processor\"]\n Process --> Output[\"Validated Result\"]\n style Process fill:#1e3a8a,stroke:#60a5fa,color:#fff",
-    "diagramCaption": "Figure: Operational Pipeline for Hybrid Lexical and Dense Retrieval: Tuning Reciprocal Rank Fusion for Technical Docs",
-    "codeTitle": "enterprise_scaffold.py",
-    "codeContent": "# Architectural Implementation Scaffold for Hybrid Lexical and Dense Retrieval: Tuning Reciprocal Rank Fusion for Technical Docs\n# Enforce XML validation and structured contracts across execution boundaries.",
-    "takeaway": {
-      "title": "Key Takeaways",
-      "items": [
-        "Integrate Hybrid Lexical and Dense Retrieval: Tuning Reciprocal Rank Fusion for Technical Docs requirements directly into system prompts.",
-        "Add telemetry markers to trace performance and failure modes in Datadog/Splunk.",
-        "Review edge cases during PR reviews before moving to staging."
-      ],
-      "badge": "Resilient systems isolate failures before they propagate."
-    }
-  },
-  {
     "topic": "Structured Output Retry Policies: Repair Loops for Malformed JSON Tool Payloads",
     "publishedAt": "2026-12-20 16:20 UTC",
     "level": "Advanced",
@@ -172,6 +137,41 @@
         "Review edge cases during PR reviews before moving to staging."
       ],
       "badge": "Deliberate architecture around Webhook Deduplication and Ordering: Handling Out-of-Sequence Event Triggers in Agents ensures reliability at scale."
+    }
+  },
+  {
+    "topic": "Fine-Grained API Key Rotation: Automated Secret Leasing for Multi-Environment Claude Apps",
+    "publishedAt": "2026-12-21 17:22 UTC",
+    "level": "Advanced",
+    "levelClass": "level-advanced",
+    "readTime": "8 min read",
+    "audience": "Senior Engineering Community",
+    "title": "Enterprise Fine-Grained API Key Rotation: Automated Secret Leasing for Multi-Environment Claude Apps: Failure Domains and Telemetry Guardrails",
+    "lead": "Deploying Fine-Grained API Key Rotation: Automated Secret Leasing for Multi-Environment Claude Apps in mission-critical agentic systems requires telemetry-backed guardrails, structured reflection, and strict execution timeouts.",
+    "stats": {
+      "type": "info",
+      "title": "Reliability Benchmarks for Fine-Grained API Key Rotation: Automated Secret Leasing for Multi-Environment Claude Apps:",
+      "items": [
+        "Automated state checks around Fine-Grained API Key Rotation: Automated Secret Leasing for Multi-Environment Claude Apps intercept 99.2% of malformed payloads before database mutations.",
+        "End-to-end tracing pinpoints latency bottlenecks and eliminates redundant reasoning loops."
+      ]
+    },
+    "mentalModel": {
+      "title": "1. The 60-Second Mental Model: Fine-Grained API Key Rotation: Automated Secret Leasing for Multi-Environment Claude Apps as an Observability Gate",
+      "text": "Treat Fine-Grained API Key Rotation: Automated Secret Leasing for Multi-Environment Claude Apps as an instrumented gateway: validate all inputs at the boundary, enforce strict execution timeouts, and isolate fault domains."
+    },
+    "diagram": "graph LR\n Input[\"Client Context\"] --> Process[\"Claude Fine-Grained API Key Rotation: Automated Secret Leasing for Multi-Environment Claude Apps Processor\"]\n Process --> Output[\"Validated Result\"]\n style Process fill:#1e3a8a,stroke:#60a5fa,color:#fff",
+    "diagramCaption": "Figure: Operational Pipeline for Fine-Grained API Key Rotation: Automated Secret Leasing for Multi-Environment Claude Apps",
+    "codeTitle": "enterprise_scaffold.py",
+    "codeContent": "# Architectural Implementation Scaffold for Fine-Grained API Key Rotation: Automated Secret Leasing for Multi-Environment Claude Apps\n# Enforce XML validation and structured contracts across execution boundaries.",
+    "takeaway": {
+      "title": "Key Takeaways",
+      "items": [
+        "Integrate Fine-Grained API Key Rotation: Automated Secret Leasing for Multi-Environment Claude Apps requirements directly into system prompts.",
+        "Add telemetry markers to trace performance and failure modes in Datadog/Splunk.",
+        "Review edge cases during PR reviews before moving to staging."
+      ],
+      "badge": "Resilient systems isolate failures before they propagate."
     }
   }
 ]
