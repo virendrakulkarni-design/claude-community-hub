@@ -1,40 +1,5 @@
 [
   {
-    "topic": "Read-Only Replica Routing: Isolating Analytical LLM Queries from Primary Databases",
-    "publishedAt": "2026-12-20 19:41 UTC",
-    "level": "Medium",
-    "levelClass": "level-medium",
-    "readTime": "8 min read",
-    "audience": "Senior Engineering Community",
-    "title": "Architecting for Read-Only Replica Routing: Isolating Analytical LLM Queries from Primary Databases: Production Systems Design",
-    "lead": "Scaling Claude applications with Read-Only Replica Routing: Isolating Analytical LLM Queries from Primary Databases introduces explicit architectural boundaries across latency, prompt cache efficiency, and deterministic validation.",
-    "stats": {
-      "type": "info",
-      "title": "Production Telemetry for Read-Only Replica Routing: Isolating Analytical LLM Queries from Primary Databases:",
-      "items": [
-        "Adopting structured patterns for Read-Only Replica Routing: Isolating Analytical LLM Queries from Primary Databases lowers runtime defect rates by over 45%.",
-        "Proper error boundaries eliminate cascading failures across downstream microservices."
-      ]
-    },
-    "mentalModel": {
-      "title": "1. The 60-Second Mental Model: Read-Only Replica Routing: Isolating Analytical LLM Queries from Primary Databases as an Enterprise Interface",
-      "text": "Just as we enforce contracts between microservices, applying Read-Only Replica Routing: Isolating Analytical LLM Queries from Primary Databases to Claude workflows creates clear separation of concerns, deterministic boundaries, and observable state transitions."
-    },
-    "diagram": "graph LR\n Input[\"Client Context\"] --> Process[\"Claude Read-Only Replica Routing: Isolating Analytical LLM Queries from Primary Databases Processor\"]\n Process --> Output[\"Validated Result\"]\n style Process fill:#1e3a8a,stroke:#60a5fa,color:#fff",
-    "diagramCaption": "Figure: Operational Pipeline for Read-Only Replica Routing: Isolating Analytical LLM Queries from Primary Databases",
-    "codeTitle": "enterprise_scaffold.py",
-    "codeContent": "# Architectural Implementation Scaffold for Read-Only Replica Routing: Isolating Analytical LLM Queries from Primary Databases\n# Enforce XML validation and structured contracts across execution boundaries.",
-    "takeaway": {
-      "title": "Key Takeaways",
-      "items": [
-        "Integrate Read-Only Replica Routing: Isolating Analytical LLM Queries from Primary Databases requirements directly into system prompts.",
-        "Add telemetry markers to trace performance and failure modes in Datadog/Splunk.",
-        "Review edge cases during PR reviews before moving to staging."
-      ],
-      "badge": "Deliberate architecture around Read-Only Replica Routing: Isolating Analytical LLM Queries from Primary Databases ensures reliability at scale."
-    }
-  },
-  {
     "topic": "Webhook Deduplication and Ordering: Handling Out-of-Sequence Event Triggers in Agents",
     "publishedAt": "2026-12-21 02:58 UTC",
     "level": "Medium",
@@ -172,6 +137,41 @@
         "Review edge cases during PR reviews before moving to staging."
       ],
       "badge": "Deliberate architecture around Cross-Region Model Failover: Active-Passive Routing Across Cloud Inference Providers ensures reliability at scale."
+    }
+  },
+  {
+    "topic": "Synthetic Test Fixtures: Generating Deterministic Mock Tool Responses for Offline CI",
+    "publishedAt": "2026-12-22 21:09 UTC",
+    "level": "Advanced",
+    "levelClass": "level-advanced",
+    "readTime": "8 min read",
+    "audience": "Senior Engineering Community",
+    "title": "Enterprise Synthetic Test Fixtures: Generating Deterministic Mock Tool Responses for Offline CI: Failure Domains and Telemetry Guardrails",
+    "lead": "Deploying Synthetic Test Fixtures: Generating Deterministic Mock Tool Responses for Offline CI in mission-critical agentic systems requires telemetry-backed guardrails, structured reflection, and strict execution timeouts.",
+    "stats": {
+      "type": "info",
+      "title": "Reliability Benchmarks for Synthetic Test Fixtures: Generating Deterministic Mock Tool Responses for Offline CI:",
+      "items": [
+        "Automated state checks around Synthetic Test Fixtures: Generating Deterministic Mock Tool Responses for Offline CI intercept 99.2% of malformed payloads before database mutations.",
+        "End-to-end tracing pinpoints latency bottlenecks and eliminates redundant reasoning loops."
+      ]
+    },
+    "mentalModel": {
+      "title": "1. The 60-Second Mental Model: Synthetic Test Fixtures: Generating Deterministic Mock Tool Responses for Offline CI as an Observability Gate",
+      "text": "Treat Synthetic Test Fixtures: Generating Deterministic Mock Tool Responses for Offline CI as an instrumented gateway: validate all inputs at the boundary, enforce strict execution timeouts, and isolate fault domains."
+    },
+    "diagram": "graph LR\n Input[\"Client Context\"] --> Process[\"Claude Synthetic Test Fixtures: Generating Deterministic Mock Tool Responses for Offline CI Processor\"]\n Process --> Output[\"Validated Result\"]\n style Process fill:#1e3a8a,stroke:#60a5fa,color:#fff",
+    "diagramCaption": "Figure: Operational Pipeline for Synthetic Test Fixtures: Generating Deterministic Mock Tool Responses for Offline CI",
+    "codeTitle": "enterprise_scaffold.py",
+    "codeContent": "# Architectural Implementation Scaffold for Synthetic Test Fixtures: Generating Deterministic Mock Tool Responses for Offline CI\n# Enforce XML validation and structured contracts across execution boundaries.",
+    "takeaway": {
+      "title": "Key Takeaways",
+      "items": [
+        "Integrate Synthetic Test Fixtures: Generating Deterministic Mock Tool Responses for Offline CI requirements directly into system prompts.",
+        "Add telemetry markers to trace performance and failure modes in Datadog/Splunk.",
+        "Review edge cases during PR reviews before moving to staging."
+      ],
+      "badge": "Resilient systems isolate failures before they propagate."
     }
   }
 ]
