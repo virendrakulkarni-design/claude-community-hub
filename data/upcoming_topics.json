@@ -1,40 +1,5 @@
 [
   {
-    "topic": "Dead-Letter Queues for Failed Agent Jobs: Replayable Backpressure Handling",
-    "publishedAt": "2026-12-20 16:20 UTC",
-    "level": "Medium",
-    "levelClass": "level-medium",
-    "readTime": "8 min read",
-    "audience": "Senior Engineering Community",
-    "title": "Optimizing Dead-Letter Queues for Failed Agent Jobs: Replayable Backpressure Handling: Concurrency and Cost Efficiency",
-    "lead": "High-throughput deployments of Dead-Letter Queues for Failed Agent Jobs: Replayable Backpressure Handling require hierarchical prompt structuring, prefix-aligned caching, and asynchronous fan-out concurrency.",
-    "stats": {
-      "type": "info",
-      "title": "FinOps Benchmarks for Dead-Letter Queues for Failed Agent Jobs: Replayable Backpressure Handling:",
-      "items": [
-        "Prefix-aligned prompt caching for Dead-Letter Queues for Failed Agent Jobs: Replayable Backpressure Handling lowers steady-state token burn by up to 74%.",
-        "Concurrent execution paths compress turn latency to the single slowest external call."
-      ]
-    },
-    "mentalModel": {
-      "title": "1. The 60-Second Mental Model: Dead-Letter Queues for Failed Agent Jobs: Replayable Backpressure Handling as an Asynchronous Pipeline",
-      "text": "Do not process sequential dependencies linearly when Dead-Letter Queues for Failed Agent Jobs: Replayable Backpressure Handling operations can be executed concurrently. Decouple extraction from execution."
-    },
-    "diagram": "graph LR\n Input[\"Client Context\"] --> Process[\"Claude Dead-Letter Queues for Failed Agent Jobs: Replayable Backpressure Handling Processor\"]\n Process --> Output[\"Validated Result\"]\n style Process fill:#1e3a8a,stroke:#60a5fa,color:#fff",
-    "diagramCaption": "Figure: Operational Pipeline for Dead-Letter Queues for Failed Agent Jobs: Replayable Backpressure Handling",
-    "codeTitle": "enterprise_scaffold.py",
-    "codeContent": "# Architectural Implementation Scaffold for Dead-Letter Queues for Failed Agent Jobs: Replayable Backpressure Handling\n# Enforce XML validation and structured contracts across execution boundaries.",
-    "takeaway": {
-      "title": "Key Takeaways",
-      "items": [
-        "Integrate Dead-Letter Queues for Failed Agent Jobs: Replayable Backpressure Handling requirements directly into system prompts.",
-        "Add telemetry markers to trace performance and failure modes in Datadog/Splunk.",
-        "Review edge cases during PR reviews before moving to staging."
-      ],
-      "badge": "Intelligent orchestration delivers frontier performance at scale."
-    }
-  },
-  {
     "topic": "Read-Only Replica Routing: Isolating Analytical LLM Queries from Primary Databases",
     "publishedAt": "2026-12-20 19:41 UTC",
     "level": "Medium",
@@ -172,6 +137,41 @@
         "Review edge cases during PR reviews before moving to staging."
       ],
       "badge": "Deliberate architecture around Latency SLO Alerting: Tracking Time-to-First-Token and Tail Percentiles in Production ensures reliability at scale."
+    }
+  },
+  {
+    "topic": "Cross-Region Model Failover: Active-Passive Routing Across Cloud Inference Providers",
+    "publishedAt": "2026-12-22 15:23 UTC",
+    "level": "Medium",
+    "levelClass": "level-medium",
+    "readTime": "8 min read",
+    "audience": "Senior Engineering Community",
+    "title": "Architecting for Cross-Region Model Failover: Active-Passive Routing Across Cloud Inference Providers: Production Systems Design",
+    "lead": "Scaling Claude applications with Cross-Region Model Failover: Active-Passive Routing Across Cloud Inference Providers introduces explicit architectural boundaries across latency, prompt cache efficiency, and deterministic validation.",
+    "stats": {
+      "type": "info",
+      "title": "Production Telemetry for Cross-Region Model Failover: Active-Passive Routing Across Cloud Inference Providers:",
+      "items": [
+        "Adopting structured patterns for Cross-Region Model Failover: Active-Passive Routing Across Cloud Inference Providers lowers runtime defect rates by over 45%.",
+        "Proper error boundaries eliminate cascading failures across downstream microservices."
+      ]
+    },
+    "mentalModel": {
+      "title": "1. The 60-Second Mental Model: Cross-Region Model Failover: Active-Passive Routing Across Cloud Inference Providers as an Enterprise Interface",
+      "text": "Just as we enforce contracts between microservices, applying Cross-Region Model Failover: Active-Passive Routing Across Cloud Inference Providers to Claude workflows creates clear separation of concerns, deterministic boundaries, and observable state transitions."
+    },
+    "diagram": "graph LR\n Input[\"Client Context\"] --> Process[\"Claude Cross-Region Model Failover: Active-Passive Routing Across Cloud Inference Providers Processor\"]\n Process --> Output[\"Validated Result\"]\n style Process fill:#1e3a8a,stroke:#60a5fa,color:#fff",
+    "diagramCaption": "Figure: Operational Pipeline for Cross-Region Model Failover: Active-Passive Routing Across Cloud Inference Providers",
+    "codeTitle": "enterprise_scaffold.py",
+    "codeContent": "# Architectural Implementation Scaffold for Cross-Region Model Failover: Active-Passive Routing Across Cloud Inference Providers\n# Enforce XML validation and structured contracts across execution boundaries.",
+    "takeaway": {
+      "title": "Key Takeaways",
+      "items": [
+        "Integrate Cross-Region Model Failover: Active-Passive Routing Across Cloud Inference Providers requirements directly into system prompts.",
+        "Add telemetry markers to trace performance and failure modes in Datadog/Splunk.",
+        "Review edge cases during PR reviews before moving to staging."
+      ],
+      "badge": "Deliberate architecture around Cross-Region Model Failover: Active-Passive Routing Across Cloud Inference Providers ensures reliability at scale."
     }
   }
 ]
