@@ -435,7 +435,62 @@ PROCEDURAL_ARCHITECTURAL_CONCEPTS = [
     "Citation Freshness Auditing: Detecting Stale Grounded Sources in Knowledge Indexes"
 ]
 
-MIN_QUEUE_FLOOR = 3
+MIN_QUEUE_FLOOR = 5
+
+COMBINATORIAL_DOMAINS = [
+    "MCP Server",
+    "RAG Retrieval",
+    "Tool Execution",
+    "Prompt Cache",
+    "Agent State",
+    "Streaming API",
+    "Batch Ingestion",
+    "Eval Pipeline",
+    "Context Window",
+    "Webhook Handler",
+    "Code Sandbox",
+    "Memory Store"
+]
+
+COMBINATORIAL_PATTERNS = [
+    "Circuit Breaker",
+    "Token Quota Gate",
+    "Backpressure Queue",
+    "Shadow Rollout",
+    "Replayable Checkpoint",
+    "Schema Validator",
+    "Rate-Limit Bucket",
+    "Idempotency Barrier",
+    "Canary Verifier",
+    "Fan-Out Coordinator",
+    "Audit Ledger",
+    "Prefix Normalizer"
+]
+
+COMBINATORIAL_CONSTRAINTS = [
+    "Sub-Second Tail Latency",
+    "Multi-Tenant Isolation",
+    "Strict Cost Ceilings",
+    "Partial Failure Recovery",
+    "Zero-Trust Boundaries",
+    "High-Concurrency Bursts",
+    "Cross-Region Failover",
+    "Deterministic Replay",
+    "Schema Drift Protection",
+    "Long-Running Sessions"
+]
+
+def build_combinatorial_topics():
+    """Return a deterministic, evenly distributed list of 1,440 unique architectural topics."""
+    import random
+    combos = [
+        f"{domain} {pattern} for {constraint}"
+        for domain in COMBINATORIAL_DOMAINS
+        for pattern in COMBINATORIAL_PATTERNS
+        for constraint in COMBINATORIAL_CONSTRAINTS
+    ]
+    random.Random(42).shuffle(combos)
+    return combos
 
 def brainstorm_new_topics_via_api(existing_posts, count=5):
     """Ask Claude API for fresh unique topic titles when static pools are exhausted."""
@@ -533,6 +588,16 @@ def replenish_queue_if_low(upcoming, posts, target_count=5):
                 if not is_dup:
                     upcoming.append(humanize_post(generated))
 
+        # 5. Keyless infinite safety net: deterministic combinatorial matrix (1,440+ distinct topics)
+        if len(upcoming) < target_count:
+            for combo in build_combinatorial_topics():
+                if len(upcoming) >= target_count:
+                    break
+                generated = generate_custom_topic_post(combo)
+                is_dup, reason = is_duplicate_post(generated, posts + upcoming)
+                if not is_dup:
+                    upcoming.append(humanize_post(generated))
+
         print(f"Queue successfully replenished. Total unique available topics: {len(upcoming)}")
     return upcoming
 
@@ -543,6 +608,7 @@ def main():
     parser.add_argument("--dry-run", action="store_true", help="Validate next post without modifying files.")
     parser.add_argument("--custom-topic", type=str, help="Suggest a custom topic or keyword to generate on-demand.")
     parser.add_argument("--list-queue", action="store_true", help="List remaining upcoming topics.")
+    parser.add_argument("--replenish-only", action="store_true", help="Replenish upcoming_topics.json to 5 unique topics without publishing.")
     args = parser.parse_args()
 
     upcoming = load_json(UPCOMING_JSON)
@@ -552,6 +618,16 @@ def main():
         print(f"\nUpcoming Queued Topics ({len(upcoming)} remaining):")
         for i, t in enumerate(upcoming, 1):
             print(f"  {i}. {t.get('title', t.get('topic'))}")
+        return
+
+    if args.replenish_only:
+        before = len(upcoming)
+        upcoming = replenish_queue_if_low(upcoming, posts, target_count=5)
+        if len(upcoming) != before:
+            save_json(UPCOMING_JSON, upcoming)
+        print(f"Queue check complete: {before} -> {len(upcoming)} topics (target: 5).")
+        if len(upcoming) < 5:
+            sys.exit(1)
         return
 
     # Check for custom topic override
